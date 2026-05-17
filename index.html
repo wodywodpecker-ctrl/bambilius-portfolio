@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bambilius — Портфолио веб-разработчика | Чистый код под ключ</title>
+    
+    <!-- ВСЕ СТИЛИ ТЕПЕРЬ СИДЯТ ПРЯМО ТУТ -->
+    <style>
+        @import url('https://googleapis.com');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Ubuntu', sans-serif;
+            background: linear-gradient(180deg, #f0f4f8 0%, #e2e8f0 100%);
+            color: #2d3748;
+            padding-bottom: 40px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .portfolio-top-badge {
+            background-color: #1a202c;
+            color: #00d2ff;
+            text-align: center;
+            padding: 10px 0;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .main-header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo-box {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text {
+            font-size: 26px;
+            font-weight: 700;
+            color: #007bff;
+        }
+
+        .logo-sub {
+            font-size: 11px;
+            color: #4a5568;
+            font-weight: 500;
+        }
+
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .main-nav a {
+            text-decoration: none;
+            color: #4a5568;
+            font-weight: 500;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .main-nav a:hover {
+            color: #007bff;
+        }
+
+        .btn-lk {
+            background-color: #1a202c;
+            border-radius: 6px;
+            padding: 10px 20px;
+        }
+
+        .btn-lk a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .intro-section {
+            margin-top: 40px;
+            margin-bottom: 20px;
+        }
+
+        .intro-box {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            border-left: 5px solid #1a202c;
+        }
+
+        .intro-box h2 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #1a202c;
+        }
+
+        .intro-box p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #4a5568;
+        }
+
+        .demo-section {
+            padding: 30px 0;
+        }
+
+        .demo-card {
+            background-color: #ffffff;
+            border-radius: 20px;
+            padding: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+        }
+
+        .demo-card.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .card-info {
+            flex: 1.2;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .badge.blue { background-color: rgba(0, 123, 255, 0.1); color: #007bff; }
+        .badge.orange { background-color: rgba(237, 137, 54, 0.1); color: #ed8936; }
+        .badge.purple { background-color: rgba(159, 122, 234, 0.1); color: #9f7aea; }
+        .badge.pink { background-color: rgba(237, 100, 166, 0.1); color: #ed64a6; }
+        .badge.green { background-color: rgba(72, 187, 120, 0.1); color: #48bb78; }
+
+        .card-info h2 {
+            font-size: 22px;
+            color: #4a5568;
+            margin-bottom: 8px;
+        }
+
+        .card-info h1 {
+            font-size: 36px;
+            font-weight: 700;
+            color: #1a202c;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .card-info p {
+            font-size: 16px;
+            color: #718096;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .tech-tags {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .tech-tags span {
+            background-color: #f7fafc;
+            border: 1px solid #e2e8f0;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #4a5568;
+        }
+
+        .action-btn {
+            border: none;
+            padding: 15px 35px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #ffffff;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .blue-btn { background-color: #007bff; }
+        .orange-btn { background-color: #ed8936; }
+        .purple-btn { background-color: #9f7aea; }
+        .pink-btn { background-color: #ed64a6; }
+        .green-btn { background-color: #48bb78; }
+
+        .card-visual {
+            flex: 0.8;
+            height: 320px;
+            border-radius: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .vector-icon {
+            font-size: 90px;
+            filter: drop-shadow(0 10px 10px rgba(0,0,0,0.1));
+        }
+
+        .visual-delivery { background: linear-gradient(135deg, #ebf8ff 0%, #bee3f8 100%); }
+        .visual-build { background: linear-gradient(135deg, #fffaf0 0%, #feebc8 100%); }
+        .visual-cars { background: linear-gradient(135deg, #faf5ff 0%, #e9d8fd 100%); }
+        .visual-clothes { background: linear-gradient(135deg, #fff5f5 0%, #fed7d7 100%); }
+        .visual-food { background: linear-gradient(135deg, #f0fff4 0%, #c6f6d5 100%); }
+
+        .portfolio-footer {
+            text-align: center;
+            padding: 40px 0;
+            font-size: 14px;
+            color: #718096;
+        }
+
+        @media (max-width: 992px) {
+            .demo-card, .demo-card.reverse {
+                flex-direction: column-reverse;
+                padding: 30px;
+            }
+            .main-nav {
+                display: none;
+            }
+            .card-visual {
+                width: 100%;
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="portfolio-top-badge">
+        <span>📂 ПОРТФОЛИО BAMBILIUS — РАЗРАБОТКА САЙТОВ НА ЧИСТОМ КОДЕ (VS CODE)</span>
+    </div>
+
+    <header class="main-header">
+        <div class="container header-wrap">
+            <div class="logo-box">
+                <span class="logo-text">Bambilius</span>
+                <span class="logo-sub">Создание сайтов без конструкторов</span>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#delivery">1. Логистика</a></li>
+                    <li><a href="#build">2. Строительство</a></li>
+                    <li><a href="#cars">3. Аренда авто</a></li>
+                    <li><a href="#clothes">4. Магазин одежды</a></li>
+                    <li><a href="#food">5. Доставка еды</a></li>
+                </ul>
+            </nav>
+            <div class="btn-lk"><a href="#">Обсудить проект</a></div>
+        </div>
+    </header>
+
+    <section class="intro-section container">
+        <div class="intro-box">
+            <h2>Важное преимущество для вашего бизнеса:</h2>
+            <p>Все представленные ниже макеты созданы мной вручную в редакторе <strong>Visual Studio Code</strong>. Вы получаете на руки 100% независимый, чистый исходный код. Никаких привязок к платным конструкторам! Любой сторонний программист сможет легко внести в этот код новшества, доработки или масштабные изменения в будущем.</p>
+        </div>
+    </section>
+
+    <!-- МАКЕТ 1: ЭКСПРЕСС-ДОСТАВКА -->
+    <section id="delivery" class="demo-section container">
+        <div class="demo-card">
+            <div class="card-info">
+                <span class="badge blue">Bambilius • Ниша: Логистика</span>
+                <h2>Express Delivery Style</h2>
+                <h1>Разработаю быстрый сайт для транспортных компаний</h1>
+                <p><strong>Why choose me:</strong> Сайты служб доставки должны обрабатывать тысячи запросов одновременно. Мой чистый код гарантирует, что формы расчета стоимости будут открываться мгновенно даже при слабом интернете.</p>
+                <div class="tech-tags">
+                    <span>Быстрые формы</span>
+                    <span>Без тормозов</span>
+                    <span>Полный исходный код</span>
+                </div>
+                <button class="action-btn blue-btn">Хочу такой сайт доставки</button>
+            </div>
+            <div class="card-visual visual-delivery">
+                <div class="vector-icon">🚚</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- МАКЕТ 2: СТРОИТЕЛЬСТВО -->
+    <section id="build" class="demo-section container">
+        <div class="demo-card reverse">
+            <div class="card-info">
+                <span class="badge orange">Bambilius • Ниша: Строительство</span>
+                <h2>BuildMaster Style</h2>
+                <h1>Продающие сайты для строительных фирм и бригад</h1>
+                <p><strong>Why choose me:</strong> Строительные сайты требуют много тяжелых фото. Я верстаю макеты так, что ваше портфолио домов и калькулятор сметы не будут тормозить страницу, увеличивая поток заявок.</p>
+                <div class="tech-tags">
+                    <span>Оптимизация фото</span>
+                    <span>Высокая конверсия</span>
+                    <span>Легко доработать</span>
+                </div>
+                <button class="action-btn orange-btn">Заказать строительный сайт</button>
+            </div>
+            <div class="card-visual visual-build">
+                <div class="vector-icon">🏗️</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- МАКЕТ 3: АРЕНДА АВТОМОБИЛЕЙ -->
+    <section id="cars" class="demo-section container">
+        <div class="demo-card">
+            <div class="card-info">
+                <span class="badge purple">Bambilius • Ниша: Автопрокат</span>
+                <h2>AutoRent Premium Style</h2>
+                <h1>Премиум-интерфейсы для проката и каршеринга</h1>
+                <p><strong>Why choose me:</strong> Бизнес требует идеального визуального стиля и сложной фильтрации машин. Я соберу каталог с удобной бронью по датам. Код полностью открыт для любых платежных систем.</p>
+                <div class="tech-tags">
+                    <span>Чистая архитектура</span>
+                    <span>Удобные фильтры</span>
+                    <span>Без переплат</span>
+                </div>
+                <button class="action-btn purple-btn">Заказать сайт автопроката</button>
+            </div>
+            <div class="card-visual visual-cars">
+                <div class="vector-icon">🏎️</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- МАКЕТ 4: МАГАЗИН ОДЕЖДЫ -->
+    <section id="clothes" class="demo-section container">
+        <div class="demo-card reverse">
+            <div class="card-info">
+                <span class="badge pink">Bambilius • Ниша: E-commerce</span>
+                <h2>Vogue Wear Style</h2>
+                <h1>Быстрые интернет-магазины одежды и брендов</h1>
+                <p><strong>Why choose me:</strong> Магазины на конструкторах часто виснут из-за сотен товаров. Моя верстка на чистом CSS Grid выдержит любую нагрузку, а покупатели смогут мгновенно выбирать размеры.</p>
+                <div class="tech-tags">
+                    <span>Сетка Grid</span>
+                    <span>Максимальная скорость</span>
+                    <span>Удобная корзина</span>
+                </div>
+                <button class="action-btn pink-btn">Заказать интернет-магазин</button>
+            </div>
+            <div class="card-visual visual-clothes">
+                <div class="vector-icon">🛍️</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- МАКЕТ 5: ДОСТАВКА ЕДЫ -->
+    <section id="food" class="demo-section container">
+        <div class="demo-card">
+            <div class="card-info">
+                <span class="badge green">Bambilius • Ниша: Фудтех</span>
+                <h2>YumGo Food Style</h2>
+                <h1>Яркие сайты для ресторанов и служб доставки еды</h1>
+                <p><strong>Why choose me:</strong> Здесь клиент заказывает на ходу с телефона. Я делаю упор на жесткую мобильную адаптацию. Кнопки заказа в один клик и сочное меню поднимут ваши продажи.</p>
+                <div class="tech-tags">
+                    <span>Мобильная адаптация</span>
+                    <span>Заказ в 1 клик</span>
+                    <span>Интерактивное меню</span>
+                </div>
+                <button class="action-btn green-btn">Заказать сайт доставки еды</button>
+            </div>
+            <div class="card-visual visual-food">
+                <div class="vector-icon">🍔</div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="portfolio-footer">
+        <p>© 2026 Bambilius. Все макеты уникальны, написаны на чистом HTML/CSS в VS Code.</p>
+    </footer>
+</body>
+
+</html>
+
